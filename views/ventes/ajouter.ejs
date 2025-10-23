@@ -1,0 +1,442 @@
+<%- include('../partials/header') %>
+
+<style>
+  :root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4cc9f0;
+    --success-color: #06d6a0;
+    --danger-color: #ef476f;
+    --warning-color: #ffd166;
+    --dark-color: #2b2d42;
+    --light-color: #f8f9fa;
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+  }
+
+  @font-face {
+    font-family: 'Poppins';
+    src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+  }
+
+  .container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    margin-top: 2rem;
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: var(--dark-color);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 2px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-select, .form-control {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    box-shadow: none !important;
+  }
+
+  .form-select:focus, .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2) !important;
+  }
+
+  .btn {
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+  }
+
+  .btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+  }
+
+  .btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+  }
+
+  .btn-success {
+    background: var(--success-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(6, 214, 160, 0.3);
+  }
+
+  .btn-success:hover {
+    background: #05c191;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(6, 214, 160, 0.4);
+  }
+
+  .btn-outline-danger {
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+    background: transparent;
+  }
+
+  .btn-outline-danger:hover {
+    background: var(--danger-color);
+    color: white;
+  }
+
+  #panier {
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ligne {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    animation: slideIn 0.5s forwards;
+    opacity: 0;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .ligne:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .sous-total, #totalVente {
+    font-weight: 700;
+    text-align: right;
+  }
+
+  #totalVente {
+    font-size: 2rem;
+    color: var(--success-color);
+    display: inline-block;
+    min-width: 120px;
+  }
+
+  .badge-discount {
+    background: var(--warning-color);
+    color: var(--dark-color);
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  .total-container {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+  }
+
+  .alert-stock {
+    font-size: 0.8rem;
+    color: var(--danger-color);
+    margin-top: 0.25rem;
+    display: none;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .ligne .col-md-5 {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
+
+<div class="container mt-5">
+  <h1>
+    <i class="bi bi-cart-plus me-2"></i>Nouvelle vente
+  </h1>
+
+  <form method="POST" action="/ventes/ajouter">
+    <div class="mb-4">
+      <label for="client" class="form-label">Client :</label>
+      <select id="client" name="IDClient" class="form-select" required>
+        <option value="">-- Choisir un client --</option>
+        <% clients.forEach(c => { %>
+          <option value="<%= c.IDClient %>"><%= c.NomClient %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div id="panier">
+      <h5 class="fw-semibold mb-4">Produits :</h5>
+
+      <div class="ligne row g-3 align-items-center" style="animation-delay: 0.1s">
+        <div class="col-md-5">
+          <select name="produits[]" class="form-select produit-select" required>
+            <option value="">-- Sélectionner un produit --</option>
+            <% produits.forEach(p => { %>
+              <option value="<%= p.IDProd %>" data-prix="<%= p.Prix_kg %>" data-stock="<%= p.Quantite_kg %>">
+                <%= p.NomProd %> - <%= parseFloat(p.Prix_kg).toFixed(2) %> Ar/kg
+              </option>
+            <% }) %>
+          </select>
+          <div class="alert-stock"></div>
+        </div>
+        <div class="col-md-2">
+          <input type="number" name="quantites[]" class="form-control quantite-input" placeholder="Quantité (kg)" step="0.01" min="0.01" required>
+        </div>
+        <div class="col-md-2">
+          <input type="number" name="prixUnitaires[]" class="form-control prix-input" placeholder="Prix unitaire (Ar)" step="0.01" min="0.01" required readonly>
+        </div>
+        <div class="col-md-2">
+          <input type="number" class="form-control sous-total" placeholder="Sous-total (Ar)" readonly>
+          <small class="text-muted discount-text" style="display: none;">Rabais 20% appliqué</small>
+        </div>
+        <div class="col-md-1 text-center">
+          <button type="button" class="btn btn-outline-danger btn-sm btn-supprimer-ligne" title="Supprimer cette ligne">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-container mb-4 text-end">
+      <h5 class="fw-bold mb-3">Total : <span id="totalVente">0.00</span> Ar <span id="discountBadge" class="badge-discount" style="display: none;">Rabais 20%</span></h5>
+    </div>
+
+    <div class="d-flex gap-3 mb-4">
+      <button type="button" id="btn-ajouter-ligne" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle me-1"></i> Ajouter un produit
+      </button>
+      <button type="submit" class="btn btn-success">
+        <i class="bi bi-check-circle me-1"></i> Valider la vente
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // ---------------------
+  // Données produits
+  // ---------------------
+  const produitsData = {
+    <% produits.forEach(p => { %>
+      "<%= p.IDProd %>": {
+        nom: "<%= p.NomProd %>",
+        prix: <%= p.Prix_kg %>,
+        stock: <%= p.Quantite_kg %>
+      },
+    <% }) %>
+  };
+
+  // ---------------------
+  // Fonctions principales
+  // ---------------------
+  function updatePrixEtSousTotal(ligne) {
+    const selectProduit = ligne.querySelector('.produit-select');
+    const quantiteInput = ligne.querySelector('.quantite-input');
+    const prixInput = ligne.querySelector('.prix-input');
+    const sousTotalInput = ligne.querySelector('.sous-total');
+    const discountText = ligne.querySelector('.discount-text');
+    const alertStock = ligne.querySelector('.alert-stock');
+
+    const produitId = selectProduit.value;
+    const quantite = parseFloat(quantiteInput.value) || 0;
+
+    if (produitId && produitsData[produitId]) {
+      const produit = produitsData[produitId];
+      let prixUnitaire = produit.prix;
+      let sousTotal = quantite * prixUnitaire;
+      
+      // Appliquer réduction de 20% si quantité > 5kg
+      if (quantite > 5) {
+        sousTotal *= 0.8; // 20% de réduction
+        discountText.style.display = 'block';
+        ligne.style.boxShadow = '0 0 0 2px var(--warning-color)';
+      } else {
+        discountText.style.display = 'none';
+        ligne.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+      }
+
+      // Vérification stock
+      if (quantite > produit.stock) {
+        alertStock.textContent = `Stock insuffisant! Maximum: ${produit.stock} kg`;
+        alertStock.style.display = 'block';
+        quantiteInput.value = produit.stock;
+        sousTotalInput.value = (produit.stock * prixUnitaire).toFixed(2);
+      } else {
+        alertStock.style.display = 'none';
+        sousTotalInput.value = sousTotal.toFixed(2);
+      }
+
+      prixInput.value = prixUnitaire.toFixed(2);
+    } else {
+      prixInput.value = '';
+      sousTotalInput.value = '';
+      discountText.style.display = 'none';
+      alertStock.style.display = 'none';
+    }
+
+    calculerTotalVente();
+  }
+
+  function calculerTotalVente() {
+    let total = 0;
+    let hasDiscount = false;
+    
+    document.querySelectorAll('.ligne').forEach(ligne => {
+      const quantite = parseFloat(ligne.querySelector('.quantite-input').value) || 0;
+      const sousTotal = parseFloat(ligne.querySelector('.sous-total').value) || 0;
+      total += sousTotal;
+      
+      if (quantite > 5) hasDiscount = true;
+    });
+
+    // Afficher le badge de réduction si applicable
+    const discountBadge = document.getElementById('discountBadge');
+    discountBadge.style.display = hasDiscount ? 'inline-block' : 'none';
+
+    document.getElementById('totalVente').textContent = total.toFixed(2);
+    
+    // Animation du total
+    const totalElement = document.getElementById('totalVente');
+    totalElement.style.transform = 'scale(1.1)';
+    setTimeout(() => {
+      totalElement.style.transform = 'scale(1)';
+    }, 300);
+  }
+
+  function ajouterEventListeners(ligne) {
+    ligne.querySelector('.produit-select').addEventListener('change', () => updatePrixEtSousTotal(ligne));
+    ligne.querySelector('.quantite-input').addEventListener('input', () => updatePrixEtSousTotal(ligne));
+  }
+
+  // ---------------------
+  // Gestion des lignes
+  // ---------------------
+  document.getElementById('btn-ajouter-ligne').addEventListener('click', () => {
+    const panier = document.getElementById('panier');
+    const lignes = panier.querySelectorAll('.ligne');
+    const lastLigne = lignes[lignes.length - 1];
+    const newLigne = lastLigne.cloneNode(true);
+    
+    // Reset des valeurs
+    newLigne.querySelectorAll('select, input').forEach(input => {
+      if (input.classList.contains('produit-select')) input.selectedIndex = 0;
+      else input.value = '';
+    });
+    
+    // Reset des états
+    newLigne.querySelector('.discount-text').style.display = 'none';
+    newLigne.querySelector('.alert-stock').style.display = 'none';
+    newLigne.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+    
+    // Animation
+    newLigne.style.opacity = '0';
+    newLigne.style.animation = 'none';
+    panier.appendChild(newLigne);
+    setTimeout(() => {
+      newLigne.style.animation = 'slideIn 0.5s forwards';
+      newLigne.style.opacity = '1';
+    }, 10);
+    
+    ajouterEventListeners(newLigne);
+  });
+
+  // Suppression d'une ligne
+  document.getElementById('panier').addEventListener('click', (e) => {
+    if (e.target.closest('.btn-supprimer-ligne')) {
+      const ligneToRemove = e.target.closest('.ligne');
+      const lignes = document.querySelectorAll('.ligne');
+      
+      if (lignes.length > 1) {
+        ligneToRemove.style.animation = 'slideIn 0.3s reverse forwards';
+        setTimeout(() => {
+          ligneToRemove.remove();
+          calculerTotalVente();
+        }, 300);
+      } else {
+        // Animation de secousse pour indiquer qu'on ne peut pas supprimer
+        ligneToRemove.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+          ligneToRemove.style.animation = '';
+        }, 500);
+        alert('Il faut au moins un produit dans la vente.');
+      }
+    }
+  });
+
+  // ---------------------
+  // Initialisation
+  // ---------------------
+  document.querySelectorAll('.ligne').forEach((ligne, index) => {
+    ligne.style.animationDelay = `${index * 0.1}s`;
+    ajouterEventListeners(ligne);
+  });
+
+  // Animation de secousse
+  document.head.insertAdjacentHTML('beforeend', `
+    <style>
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-5px); }
+        40%, 80% { transform: translateX(5px); }
+      }
+    </style>
+  `);
+</script>
+
+<%- include('../partials/footer') %>

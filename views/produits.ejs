@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Produits</title>
+</head>
+<body>
+  <h1>Liste des Produits</h1>
+  <ul>
+    <% produits.forEach(prod => { %>
+      <li><%= prod.NomProd %> - <%= prod.Prix_kg %>Ar/kg - <%= prod.Quantite_kg %>kg</li>
+    <% }) %>
+  </ul>
+
+  <h2>Ajouter un Produit</h2>
+  <form action="/produits/ajouter" method="POST">
+    <input type="text" name="NomProd" placeholder="Nom">
+    <input type="number" name="Prix_kg" placeholder="Prix">
+    <input type="number" name="Quantite_kg" placeholder="Quantité">
+    <input type="text" name="Categorie" placeholder="Catégorie">
+    <button type="submit">Ajouter</button>
+  </form>
+</body>
+</html>

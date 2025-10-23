@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des ventes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6b6b;
+      --secondary-color: #ff8e8e;
+      --accent-color: #ffd166;
+      --dark-color: #2b2d42;
+      --light-color: #f8f9fa;
+      --success-color: #06d6a0;
+      --transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    body {
+      background: linear-gradient(rgba(43, 45, 66, 0.9), rgba(43, 45, 66, 0.95)),
+                  url('/images/bg-viande.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--light-color);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      animation: fadeInUp 0.8s;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+      color: var(--accent-color);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+      padding-bottom: 10px;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+      border-radius: 3px;
+    }
+
+    .table-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transform: translateY(0);
+      transition: var(--transition);
+    }
+
+    .table-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .table {
+      background-color: rgba(255, 255, 255, 0.95);
+      color: var(--dark-color);
+      margin-bottom: 0;
+      font-weight: 500;
+    }
+
+    .table thead {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .table th {
+      padding: 15px;
+      border: none;
+    }
+
+    .table td {
+      padding: 12px 15px;
+      vertical-align: middle;
+      border-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .table tbody tr {
+      transition: var(--transition);
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(255, 107, 107, 0.1);
+      transform: scale(1.01);
+    }
+
+    .btn-success {
+      background-color: var(--success-color);
+      border: none;
+      border-radius: 50px;
+      padding: 10px 25px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(6, 214, 160, 0.3);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-success:hover {
+      background-color: #05c191;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(6, 214, 160, 0.4);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background-color: #ff5252;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: var(--accent-color);
+    }
+
+    .total-highlight {
+      font-weight: 700;
+      color: var(--success-color);
+    }
+
+    /* Animation for table rows */
+    @keyframes fadeInRow {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    tbody tr {
+      animation: fadeInRow 0.6s forwards;
+    }
+
+    tbody tr:nth-child(1) { animation-delay: 0.1s; }
+    tbody tr:nth-child(2) { animation-delay: 0.2s; }
+    tbody tr:nth-child(3) { animation-delay: 0.3s; }
+    tbody tr:nth-child(4) { animation-delay: 0.4s; }
+    tbody tr:nth-child(5) { animation-delay: 0.5s; }
+    tbody tr:nth-child(n+6) { animation-delay: 0.6s; }
+
+    /* Floating action button */
+    .fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--success-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 20px rgba(6, 214, 160, 0.4);
+      z-index: 100;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .fab:hover {
+      transform: scale(1.1) translateY(-5px);
+      background: #05c191;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/header', { title: 'Liste des ventes' }) %>
+  
+  <div class="container animate__animated animate__fadeIn">
+    <h1 class="animate__animated animate__fadeInDown">LISTE DES VENTES</h1>
+    
+    <div class="d-flex justify-content-end mb-4 animate__animated animate__fadeIn">
+      <a href="/ventes/ajouter" class="btn btn-success">
+        <i class="fas fa-plus"></i> Nouvelle vente
+      </a>
+    </div>
+
+    <div class="table-container">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (ventes.length > 0) { %>
+            <% ventes.forEach((v, index) => { %>
+              <tr class="animate__animated animate__fadeIn" style="animation-delay: <%= index * 0.1 %>s">
+                <td>#<%= v.IDVente %></td>
+                <td><%= v.NomClient %></td>
+                <td><%= new Date(v.DateVente).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) %></td>
+                <td class="total-highlight">
+                  <%= isNaN(parseFloat(v.MontantTotal)) ? "0.00" : parseFloat(v.MontantTotal).toFixed(2) %> Ar
+                </td>
+                <td>
+                  <a href="/ventes/<%= v.IDVente %>" class="btn btn-primary">
+                    <i class="fas fa-eye"></i> Détails
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" class="empty-state">
+                <i class="fas fa-box-open"></i>
+                <h3>Aucune vente enregistrée</h3>
+                <p>Commencez par ajouter une nouvelle vente</p>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <a href="/ventes/ajouter" class="fab animate__animated animate__bounceInUp">
+    <i class="fas fa-plus"></i>
+  </a>
+
+  <%- include('../partials/footer') %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Add ripple effect to buttons
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        let rect = this.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        let y = e.clientY - rect.top;
+        
+        let ripple = document.createElement('span');
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple-effect');
+        
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 1000);
+      });
+    });
+
+    // Add hover effect to table rows
+    document.querySelectorAll('tbody tr').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        row.style.transform = 'scale(1.01)';
+      });
+      row.addEventListener('mouseleave', () => {
+        row.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>

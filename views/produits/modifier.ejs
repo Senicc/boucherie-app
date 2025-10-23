@@ -1,0 +1,272 @@
+<%- include('../partials/header') %>
+
+<style>
+  :root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #f72585;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --success-color: #4cc9f0;
+    --warning-color: #1acd5fff;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+  }
+  
+  .card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(0);
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  }
+  
+  .card-header {
+    background: linear-gradient(to right, var(--warning-color), #f9c74f);
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0.2), rgba(255,255,255,0));
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  
+  .card-header:hover::after {
+    transform: translateX(100%);
+  }
+  
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+    padding: 12px 15px;
+  }
+  
+  .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+    transform: scale(1.02);
+  }
+  
+  .btn-primary {
+    background: var(--primary-color);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+  }
+  
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+  }
+  
+  .btn-primary:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+  }
+  
+  .btn-secondary {
+    border-radius: 10px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+  
+  .img-thumbnail {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .img-thumbnail:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  
+  #imagePreview {
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  
+  #imagePreview.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  @keyframes ripple {
+    0% {
+      transform: scale(0, 0);
+      opacity: 1;
+    }
+    20% {
+      transform: scale(25, 25);
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(40, 40);
+    }
+  }
+  
+  .fade-in {
+    animation: fadeIn 0.6s ease-in;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .bi {
+    margin-right: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .btn:hover .bi {
+    transform: scale(1.2);
+  }
+</style>
+
+<div class="container mt-5 fade-in">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-lg">
+        <div class="card-header text-dark">
+          <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Modifier le produit</h4>
+        </div>
+        <div class="card-body">
+          <form action="/produits/modifier/<%= produit.IDProd %>" method="POST" enctype="multipart/form-data">
+            <div class="mb-4">
+              <label class="form-label fw-bold">Nom du produit</label>
+              <input type="text" name="NomProd" class="form-control" value="<%= produit.NomProd %>" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-bold">Catégorie</label>
+              <input type="text" name="Categorie" class="form-control" value="<%= produit.Categorie %>" required>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label fw-bold">Prix par Kg</label>
+                <div class="input-group">
+                  <span class="input-group-text">Ar</span>
+                  <input type="number" name="Prix_kg" class="form-control" value="<%= produit.Prix_kg %>" required step="0.01">
+                </div>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label fw-bold">Quantité (kg)</label>
+                <input type="number" name="Quantite_kg" class="form-control" value="<%= produit.Quantite_kg %>" required>
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label fw-bold">Image actuelle</label><br>
+              <% if (produit.Image) { %>
+                <div class="d-inline-block position-relative">
+                  <img src="/uploads/<%= produit.Image %>" alt="Produit" class="img-thumbnail" style="max-height: 200px;">
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    Actuelle
+                  </span>
+                </div>
+              <% } else { %>
+                <div class="alert alert-warning d-inline-block">
+                  <i class="bi bi-exclamation-triangle"></i> Aucune image actuelle
+                </div>
+              <% } %>
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label fw-bold">Nouvelle image (optionnelle)</label>
+              <input type="file" name="Image" class="form-control" accept="image/*" onchange="previewImage(event)">
+              <div class="mt-3 text-center">
+                <img id="imagePreview" src="#" alt="Aperçu de la nouvelle image" class="img-fluid" style="max-height: 200px; display: none;">
+              </div>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-5">
+              <a href="/produits" class="btn btn-secondary btn-lg">
+                <i class="bi bi-arrow-left"></i> Annuler
+              </a>
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle"></i> Enregistrer les modifications
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function previewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('imagePreview');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        preview.classList.add('show');
+      };
+      reader.readAsDataURL(input.files[0]);
+    } else {
+      preview.classList.remove('show');
+      setTimeout(() => {
+        preview.style.display = 'none';
+      }, 500);
+    }
+  }
+  
+  // Animation au chargement de la page
+  document.addEventListener('DOMContentLoaded', () => {
+    const inputs = document.querySelectorAll('.form-control');
+    inputs.forEach((input, index) => {
+      setTimeout(() => {
+        input.style.opacity = '1';
+        input.style.transform = 'translateY(0)';
+      }, 100 * index);
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>

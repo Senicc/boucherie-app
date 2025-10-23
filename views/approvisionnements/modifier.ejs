@@ -1,0 +1,337 @@
+<%- include('../partials/header', { title: 'Modifier approvisionnement' }) %>
+
+<!-- Style personnalisé avec animations avancées -->
+<style>
+  :root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --accent-color: #4cc9f0;
+    --light-bg: #f8f9fa;
+    --dark-text: #2b2d42;
+    --success-color: #38b000;
+  }
+
+  body {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .edit-container {
+    max-width: 650px;
+    margin: 2rem auto;
+    perspective: 1000px;
+  }
+
+  .edit-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12), 
+                0 5px 15px rgba(0,0,0,0.08);
+    padding: 2.5rem;
+    transform-style: preserve-3d;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: cardEntrance 0.8s ease-out forwards;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .edit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  }
+
+  .edit-card:hover {
+    transform: translateY(-5px) rotateX(2deg);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15), 
+                0 15px 30px rgba(0,0,0,0.1);
+  }
+
+  h1.edit-title {
+    text-align: center;
+    color: var(--dark-text);
+    margin-bottom: 2rem;
+    font-weight: 700;
+    position: relative;
+    animation: titleEntrance 0.8s ease-out;
+    font-size: 2rem;
+  }
+
+  h1.edit-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  .form-group {
+    margin-bottom: 1.8rem;
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: backwards;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+
+  .input-field {
+    position: relative;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--light-bg);
+    appearance: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    outline: none;
+    background-color: white;
+  }
+
+  .input-icon {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  input:focus ~ .input-icon, select:focus ~ .input-icon {
+    color: var(--primary-color);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .btn-submit {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 20px rgba(67, 97, 238, 0.3);
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(67, 97, 238, 0.4);
+  }
+
+  .btn-submit:active {
+    transform: translateY(1px);
+  }
+
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+
+  .btn-submit:hover::after {
+    opacity: 1;
+  }
+
+  .btn-submit span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .info-badge {
+    display: inline-block;
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  /* Animations */
+  @keyframes cardEntrance {
+    from { 
+      opacity: 0;
+      transform: translateY(30px) rotateX(-10deg);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0) rotateX(0);
+    }
+  }
+
+  @keyframes titleEntrance {
+    from { 
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from { 
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  /* Délais d'animation pour les groupes de formulaire */
+  .form-group:nth-child(1) { animation-delay: 0.1s; }
+  .form-group:nth-child(2) { animation-delay: 0.2s; }
+  .form-group:nth-child(3) { animation-delay: 0.3s; }
+  .form-group:nth-child(4) { animation-delay: 0.4s; }
+</style>
+
+<div class="edit-container">
+  <div class="edit-card">
+    <h1 class="edit-title">Modifier l'approvisionnement</h1>
+    
+    <div class="info-badge">
+      <i class="fas fa-info-circle me-2"></i>
+      ID Approvisionnement: <%= appro.IDAppro %>
+    </div>
+
+    <form action="/approvisionnements/modifier/<%= appro.IDAppro %>" method="POST">
+      <div class="form-group">
+        <label for="IDProd">Produit</label>
+        <div class="input-field">
+          <select name="IDProd" id="IDProd" required>
+            <% produits.forEach(p => { %>
+              <option value="<%= p.IDProd %>" <%= p.IDProd === appro.IDProd ? "selected" : "" %>>
+                <%= p.NomProd %>
+              </option>
+            <% }) %>
+          </select>
+          <i class="fas fa-box-open input-icon"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="IDFourns">Fournisseur</label>
+        <div class="input-field">
+          <select name="IDFourns" id="IDFourns" required>
+            <% fournisseurs.forEach(f => { %>
+              <option value="<%= f.IDFourns %>" <%= f.IDFourns === appro.IDFourns ? "selected" : "" %>>
+                <%= f.NomFourns %>
+              </option>
+            <% }) %>
+          </select>
+          <i class="fas fa-truck input-icon"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="QuantiteRecu">Quantité (kg)</label>
+        <div class="input-field">
+          <input 
+            type="number" 
+            step="0.01" 
+            name="QuantiteRecu" 
+            id="QuantiteRecu" 
+            value="<%= appro.QuantiteRecu %>" 
+            required
+            min="0.01">
+          <i class="fas fa-weight input-icon"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="PrixUnitaire">Prix unitaire (Ar)</label>
+        <div class="input-field">
+          <input 
+            type="number" 
+            step="0.01" 
+            name="PrixUnitaire" 
+            id="PrixUnitaire" 
+            value="<%= appro.PrixUnitaire %>" 
+            required
+            min="0.01">
+          <i class="fas fa-euro-sign input-icon"></i>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        <span><i class="fas fa-save me-2"></i> Enregistrer les modifications</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Animation au focus des champs
+    const inputs = document.querySelectorAll('input, select');
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.querySelector('label').style.color = 'var(--primary-color)';
+        this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1.2)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.querySelector('label').style.color = 'var(--dark-text)';
+        this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1)';
+      });
+    });
+
+    // Animation du bouton au survol
+    const submitBtn = document.querySelector('.btn-submit');
+    submitBtn.addEventListener('mouseenter', function() {
+      this.style.animation = 'pulse 1.5s infinite';
+    });
+    submitBtn.addEventListener('mouseleave', function() {
+      this.style.animation = 'none';
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,362 @@
+<%- include('../partials/header') %>
+
+<style>
+  :root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4cc9f0;
+    --success-color: #06d6a0;
+    --dark-color: #2b2d42;
+    --light-color: #f8f9fa;
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e2e8f0 100%);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+  }
+
+  @font-face {
+    font-family: 'Poppins';
+    src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+  }
+
+  .container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: var(--dark-color);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 2px;
+  }
+
+  .btn {
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+  }
+
+  .btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+  }
+
+  .btn-dark {
+    background: var(--dark-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(43, 45, 66, 0.3);
+  }
+
+  .btn-dark:hover {
+    background: #1a1b2e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(43, 45, 66, 0.4);
+  }
+
+  .info-card {
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .total-display {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(6, 214, 160, 0.1);
+    border-left: 5px solid var(--success-color);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.01); }
+    100% { transform: scale(1); }
+  }
+
+  .table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .table {
+    margin-bottom: 0;
+  }
+
+  .table thead {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .table th {
+    padding: 15px;
+    border: none;
+    text-align: center;
+  }
+
+  .table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .table tbody tr {
+    transition: var(--transition);
+  }
+
+  .table tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.05);
+    transform: translateX(5px);
+  }
+
+  .product-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+  }
+
+  .product-img:hover {
+    transform: scale(1.8);
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .product-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .product-category {
+    font-size: 0.8rem;
+    color: #6c757d;
+  }
+
+  /* Animation for table rows */
+  @keyframes fadeInRow {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  tbody tr {
+    animation: fadeInRow 0.6s forwards;
+  }
+
+  tbody tr:nth-child(1) { animation-delay: 0.1s; }
+  tbody tr:nth-child(2) { animation-delay: 0.2s; }
+  tbody tr:nth-child(3) { animation-delay: 0.3s; }
+  tbody tr:nth-child(4) { animation-delay: 0.4s; }
+  tbody tr:nth-child(5) { animation-delay: 0.5s; }
+  tbody tr:nth-child(n+6) { animation-delay: 0.6s; }
+
+  /* Print specific styles */
+  @media print {
+    body {
+      background: none;
+      font-size: 12pt;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+    }
+    .btn {
+      display: none !important;
+    }
+    .table thead {
+      background: #f8f9fa !important;
+      color: #000 !important;
+    }
+    .table td, .table th {
+      padding: 8px;
+    }
+    .product-img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>
+      <i class="bi bi-receipt me-2"></i>Facture Vente #<%= vente.IDVente %>
+    </h1>
+    <a href="/ventes" class="btn btn-outline-primary">
+      <i class="bi bi-arrow-left me-1"></i> Retour
+    </a>
+  </div>
+
+  <div class="info-card">
+    <div class="row">
+      <div class="col-md-6">
+        <h5 class="fw-bold mb-3">Informations client</h5>
+        <p><i class="bi bi-person me-2"></i> <strong>Nom :</strong> <%= vente.NomClient %></p>
+        <p><i class="bi bi-calendar me-2"></i> <strong>Date :</strong> <%= new Date(vente.DateVente).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }) %></p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="total-display d-inline-block text-end">
+          <h5 class="fw-bold mb-1">Total à payer</h5>
+          <h3 class="text-success mb-0">
+            <%= isNaN(parseFloat(vente.MontantTotal)) ? "0.00" : parseFloat(vente.MontantTotal).toFixed(2) %> Ar
+          </h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="text-secondary mb-3">
+    <i class="bi bi-list-check me-2"></i>Détails des produits
+  </h4>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th class="text-center">Quantité</th>
+          <th class="text-end">Prix unitaire</th>
+          <th class="text-end">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% details.forEach((item, index) => { %>
+          <tr style="animation-delay: <%= index * 0.1 %>s">
+            <td>
+              <div class="product-cell">
+                <% if (item.ImageProd) { %>
+                  <img src="<%= item.ImageProd %>" alt="<%= item.NomProd %>" class="product-img">
+                <% } else { %>
+                  <div class="product-img bg-light d-flex align-items-center justify-content-center">
+                    <i class="bi bi-image text-muted"></i>
+                  </div>
+                <% } %>
+                <div class="product-info">
+                  <span class="product-name"><%= item.NomProd %></span>
+                  <% if (item.Categorie) { %>
+                    <span class="product-category"><%= item.Categorie %></span>
+                  <% } %>
+                </div>
+              </div>
+            </td>
+            <td class="text-center">
+              <%= parseFloat(item.QuantiteVendue).toFixed(2) %> kg
+              <% if (item.QuantiteVendue > 5) { %>
+                <span class="badge bg-warning text-dark ms-2">-20%</span>
+              <% } %>
+            </td>
+            <td class="text-end">
+              <%= parseFloat(item.PrixUnitaire).toFixed(2) %> Ar
+            </td>
+            <td class="text-end fw-bold text-success">
+              <%= (item.QuantiteVendue * item.PrixUnitaire).toFixed(2) %> Ar
+              <% if (item.QuantiteVendue > 5) { %>
+                <br>
+                <small class="text-muted">
+                  <s><%= (item.QuantiteVendue * item.PrixUnitaire / 0.8).toFixed(2) %> Ar</s>
+                </small>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-end mt-4">
+    <button onclick="window.print()" class="btn btn-dark">
+      <i class="bi bi-printer me-1"></i> Imprimer
+    </button>
+  </div>
+</div>
+
+<script>
+  // Animation for print button
+  document.querySelector('.btn-dark').addEventListener('mouseenter', function() {
+    this.style.transform = 'translateY(-2px)';
+    this.style.boxShadow = '0 8px 25px rgba(43, 45, 66, 0.4)';
+  });
+  
+  document.querySelector('.btn-dark').addEventListener('mouseleave', function() {
+    this.style.transform = 'translateY(0)';
+    this.style.boxShadow = '0 4px 15px rgba(43, 45, 66, 0.3)';
+  });
+
+  // Add zoom effect for product images
+  document.querySelectorAll('.product-img').forEach(img => {
+    img.addEventListener('mouseenter', function() {
+      this.style.transform = 'scale(1.8)';
+      this.style.zIndex = '10';
+    });
+    
+    img.addEventListener('mouseleave', function() {
+      this.style.transform = 'scale(1)';
+      this.style.zIndex = '1';
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>
